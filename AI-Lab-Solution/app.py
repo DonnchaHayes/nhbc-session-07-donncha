@@ -4,7 +4,7 @@ from openai import OpenAI
 import json
 
 # Load Data
-df = pl.read_csv("properties.csv")
+df = pl.read_csv("AI-Lab-Starter/properties.csv")
 
 import os
 

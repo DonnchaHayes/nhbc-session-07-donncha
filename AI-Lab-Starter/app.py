@@ -42,13 +42,22 @@ elif PROVIDER == 'azure':
 # TODO: Define your System Prompt here
 # TODO: Our example code assumes a JSON response; you can do something different if you want.
 SYSTEM_PROMPT = """
-You are a data filtering assistant.
+You are a data filtering assistant. 
 The user will ask for properties based on specific criteria.
-XXX TODO: This is how our example code work but you can change: **DELETE ME** XXX
 You must return a JSON object representing the filters.
 Do not return any text other than the JSON.
 
-XXX TODO: FINISH **DELETE ME** XXX
+The dataset has the following columns and values:
+- Location: London, Manchester, Birmingham, Leeds, Glasgow, Bristol
+- Construction: Masonry, Timber Frame, Steel Frame, Reinforced Concrete
+- FloodRisk: Low, Medium, High, Very High
+- SumInsured: (Numeric)
+- YearBuilt: (Numeric)
+
+Example User Input: "Show me high risk timber buildings in London"
+Example JSON Output: {"FloodRisk": "High", "Construction": "Timber Frame", "Location": "London"}
+
+If the user asks to reset or show all, return an empty JSON object: {}
 """
 
 app_ui = ui.page_fluid(
